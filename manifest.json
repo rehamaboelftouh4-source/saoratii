@@ -1,14 +1,14 @@
 {
-  "name": "مساعد السعرات الذكي",
-  "short_name": "سعراتي",
-  "description": "تطبيق شخصي لمتابعة السعرات والبروتين والوزن بنظام مرن ومربوط بجوجل شيت",
+  "name": "نسمة - رفيقتك للرشاقة",
+  "short_name": "نسمة",
+  "description": "تطبيقك الرقيق لمتابعة السعرات والبروتين والوزن بنظام مرن بدون حرمان",
   "start_url": "./index.html",
   "display": "standalone",
   "orientation": "portrait",
   "dir": "rtl",
   "lang": "ar",
-  "theme_color": "#064e3b",
-  "background_color": "#f4f7f5",
+  "theme_color": "#7e22ce",
+  "background_color": "#faf7fc",
   "icons": [
     {
       "src": "icon-192.png",

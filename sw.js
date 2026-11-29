@@ -1,4 +1,4 @@
-const CACHE_NAME = 'saorati-pwa-v3';
+const CACHE_NAME = 'nasma-pwa-v7';
 const ASSETS = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', (event) => {
