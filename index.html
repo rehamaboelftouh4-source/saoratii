@@ -1263,24 +1263,7 @@
         };
         state.meals.unshift(entry);
         saveState();
-        applyProfileTargets();
-      renderAll();
-      initFirebase();
-      window.addEventListener("load", () => { if (!fbAuth) initFirebase(); });
-      if (fastingInterval) clearInterval(fastingInterval);
-      fastingInterval = setInterval(() => {
-        if (state.fasting && state.fasting.active) renderFastingTimer();
-      }, 1000);
-      if (alertCheckInterval) clearInterval(alertCheckInterval);
-      alertCheckInterval = setInterval(() => {
-        renderSmartAlerts();
-        if (state.alertsEnabled && 'Notification' in window && Notification.permission === 'granted') {
-          const setting = getTodaySetting();
-          if ((setting.water || 0) < 8) {
-            try { new Notification('نسمة 💧', { body: 'وقت كوباية مية يا جميلة!' }); } catch (e) {}
-          }
-        }
-      }, 7200000);
+        renderAll();
         showToast(`تمت إضافة ${entry.name} (${entry.kcal} سعرة)`);
       }
 
@@ -2687,7 +2670,24 @@
       });
 
       // Init
+      applyProfileTargets();
       renderAll();
+      initFirebase();
+      window.addEventListener('load', () => { if (!fbAuth) initFirebase(); });
+      if (fastingInterval) clearInterval(fastingInterval);
+      fastingInterval = setInterval(() => {
+        if (state.fasting && state.fasting.active) renderFastingTimer();
+      }, 1000);
+      if (alertCheckInterval) clearInterval(alertCheckInterval);
+      alertCheckInterval = setInterval(() => {
+        renderSmartAlerts();
+        if (state.alertsEnabled && 'Notification' in window && Notification.permission === 'granted') {
+          const setting = getTodaySetting();
+          if ((setting.water || 0) < 8) {
+            try { new Notification('نسمة 💧', { body: 'وقت كوباية مية يا جميلة!' }); } catch (e) {}
+          }
+        }
+      }, 7200000);
     })();
   </script>
 

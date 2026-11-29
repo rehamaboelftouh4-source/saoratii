@@ -1,4 +1,4 @@
-const CACHE_NAME = 'nasma-pwa-v10';
+const CACHE_NAME = 'nasma-pwa-v11';
 const ASSETS = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', (event) => {
