@@ -224,6 +224,62 @@
         </button>
       </div>
 
+      <!-- Trusted Meal Timing & Nutrition Tips Card -->
+      <div class="bg-white rounded-2xl p-4 shadow-sm border border-emerald-100 space-y-3">
+        <div class="flex items-center justify-between gap-2">
+          <h2 class="text-sm font-extrabold text-emerald-950 flex items-center gap-1.5">
+            <i data-lucide="clock" class="w-4 h-4 text-emerald-600"></i>
+            مواعيد وجباتك ونصايح موثوقة
+          </h2>
+          <button id="toggle-tips-btn" type="button" class="text-xs font-bold text-emerald-700 hover:text-emerald-900 px-2 py-1 rounded-lg bg-emerald-50">
+            عرض / إخفاء
+          </button>
+        </div>
+
+        <!-- Auto-calculated meal schedule based on Wake Time -->
+        <div id="meal-schedule-strip" class="grid grid-cols-3 gap-2 text-center text-xs">
+          <div class="p-2 rounded-xl bg-emerald-50/70 border border-emerald-100">
+            <p class="text-[10px] text-slate-500">الفطار</p>
+            <p id="sched-breakfast" class="font-extrabold text-emerald-900 mt-0.5">خلال ساعة</p>
+          </div>
+          <div class="p-2 rounded-xl bg-amber-50/70 border border-amber-100">
+            <p class="text-[10px] text-slate-500">الغداء</p>
+            <p id="sched-lunch" class="font-extrabold text-amber-900 mt-0.5">بعد 4–5 ساعات</p>
+          </div>
+          <div class="p-2 rounded-xl bg-sky-50/70 border border-sky-100">
+            <p class="text-[10px] text-slate-500">العشاء</p>
+            <p id="sched-dinner" class="font-extrabold text-sky-900 mt-0.5">قبل النوم بـ 3 س</p>
+          </div>
+        </div>
+
+        <div id="trusted-tips-body" class="hidden space-y-2 pt-1 text-xs text-slate-700 leading-relaxed">
+          <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-100">
+            <p><strong>الفرق بين الوجبات (3 إلى 5 ساعات):</strong> توزيع الوجبات كل 3–5 ساعات بيحافظ على ثبات سكر الدم ويقلل الجوع المفاجئ ونوبات النقنقة.</p>
+          </div>
+          <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-100">
+            <p><strong>العشاء قبل النوم بـ 3 ساعات:</strong> حتى لو بتسهري للفجر، الأهم إن آخر وجبة تقيلة تكون قبل معاد نومك بـ 3 ساعات لتحسين الهضم وجودة النوم وتجنب الحموضة (<a href="https://health.clevelandclinic.org/is-eating-before-bed-bad-for-you" target="_blank" rel="noopener noreferrer" class="text-emerald-700 underline font-bold">Cleveland Clinic</a> • <a href="https://www.mayoclinic.org/healthy-lifestyle/adult-health/in-depth/sleep/art-20048379" target="_blank" rel="noopener noreferrer" class="text-emerald-700 underline font-bold">Mayo Clinic</a>).</p>
+          </div>
+          <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-100">
+            <p><strong>لو جعتي قبل النوم:</strong> النوم وإنتي جعانة بيبوّظ النوم برضه — لو عشائك كان بدري وسهرانة، خدي سناك خفيف صحي (زبادي أو ثمرة فاكهة) من تبويب <strong>نقنقة</strong> (<a href="https://health.clevelandclinic.org/is-eating-before-bed-bad-for-you" target="_blank" rel="noopener noreferrer" class="text-emerald-700 underline font-bold">Cleveland Clinic</a>).</p>
+          </div>
+          <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-100">
+            <p><strong>قاعدة الطبق المتوازن:</strong> نص الطبق خضار وسلطة، ربعه بروتين، وربعه نشويات — ده بيديكي شبع أطول بسعرات أقل (<a href="https://nutritionsource.hsph.harvard.edu/healthy-eating-plate/" target="_blank" rel="noopener noreferrer" class="text-emerald-700 underline font-bold">Harvard Health</a>).</p>
+          </div>
+          <div class="p-2.5 rounded-xl bg-emerald-50/70 border border-emerald-100">
+            <p><strong>قاعدة 80/20 (تخسيس من غير حرمان):</strong> خلّي 80% من سعراتك أكل بيت وبروتين وخضار، و20% للحاجات اللي بتحبيها (شيبسي، شوكولاتة، أكل برة) جوه سعراتك أو في اليوم المرن — الحرمان الكامل هو السبب الأول في النهم العكسي.</p>
+          </div>
+          <div class="p-2.5 rounded-xl bg-emerald-50/70 border border-emerald-100">
+            <p><strong>ابدئي بالبروتين والخضار الأول:</strong> في كل وجبة، ابدئي بالسلطة والبروتين قبل الرز أو العيش؛ الألياف والبروتين بيبطّئوا الهضم ويخلّوكي تشبعي أسرع وبكمية أقل.</p>
+          </div>
+          <div class="p-2.5 rounded-xl bg-emerald-50/70 border border-emerald-100">
+            <p><strong>كوباية مية + 10 دقايق قبل النقنقة:</strong> لما تحسي إنك عاوزة تاكلي وإنتي مش جعانة، اشربي كوباية مية كبيرة واستني 10 دقايق — أحياناً المخ بيخلط بين العطش أو الملل والجوع.</p>
+          </div>
+          <div class="p-2.5 rounded-xl bg-emerald-50/70 border border-emerald-100">
+            <p><strong>النوم الكويس بيحرق دهون أكتر:</strong> قلة النوم بترفع هرمون الجوع وتزوّد الرغبة في الحلويات والنشويات تاني يوم (<a href="https://communityhealth.mayoclinic.org/featured-stories/sleep-and-nutrition" target="_blank" rel="noopener noreferrer" class="text-emerald-700 underline font-bold">Mayo Clinic</a>).</p>
+          </div>
+        </div>
+      </div>
+
       <!-- Smart Meal Suggestions Card -->
       <div class="bg-white rounded-2xl p-4 shadow-sm border border-emerald-100 space-y-3">
         <div class="flex items-center justify-between gap-2">
@@ -371,6 +427,65 @@
 
     <!-- TAB 3: WEIGHT & PROGRESS -->
     <section id="panel-weight" class="tab-panel space-y-4">
+
+      <!-- Custom Weight-Loss Goal Planner -->
+      <div class="bg-white rounded-2xl p-4 shadow-sm border border-emerald-100 space-y-3.5">
+        <div class="flex items-center justify-between gap-2">
+          <h2 class="text-sm font-extrabold text-emerald-950 flex items-center gap-1.5">
+            <i data-lucide="target" class="w-4 h-4 text-emerald-600"></i>
+            خطة وهدف التخسيس بتاعك
+          </h2>
+          <span id="goal-active-badge" class="text-[11px] font-extrabold px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-800">هدف 55 كجم</span>
+        </div>
+
+        <!-- Preset Goal Chips -->
+        <div id="goal-presets" class="grid grid-cols-3 gap-1.5 text-xs">
+          <button type="button" data-goal-preset="3m" class="goal-preset-btn py-2 px-2 rounded-xl border border-emerald-200 bg-emerald-50/70 text-emerald-900 font-bold hover:bg-emerald-100 transition">
+            تحدي 3 شهور
+            <span class="block text-[10px] font-semibold text-emerald-700">58.5 كجم</span>
+          </button>
+          <button type="button" data-goal-preset="55" class="goal-preset-btn py-2 px-2 rounded-xl border border-emerald-600 bg-emerald-700 text-white font-bold transition">
+            الهدف الأول
+            <span class="block text-[10px] font-semibold text-emerald-100">55 كجم</span>
+          </button>
+          <button type="button" data-goal-preset="50" class="goal-preset-btn py-2 px-2 rounded-xl border border-emerald-200 bg-emerald-50/70 text-emerald-900 font-bold hover:bg-emerald-100 transition">
+            الهدف النهائي
+            <span class="block text-[10px] font-semibold text-emerald-700">50 كجم</span>
+          </button>
+        </div>
+
+        <!-- Custom Goal Form -->
+        <form id="custom-goal-form" class="grid grid-cols-1 sm:grid-cols-3 gap-2 pt-1">
+          <div>
+            <label for="goal-target-weight" class="block text-[11px] font-bold text-slate-600 mb-1">الوزن المستهدف (كجم)</label>
+            <input id="goal-target-weight" type="number" step="0.5" min="42" max="120" value="55" required class="w-full px-3 py-2 text-xs font-bold bg-slate-50 border border-slate-200 rounded-xl outline-none focus:bg-white focus:border-emerald-500" />
+          </div>
+          <div>
+            <label for="goal-months" class="block text-[11px] font-bold text-slate-600 mb-1">المدة (بالشهور)</label>
+            <input id="goal-months" type="number" step="0.5" min="1" max="24" value="4.5" required class="w-full px-3 py-2 text-xs font-bold bg-slate-50 border border-slate-200 rounded-xl outline-none focus:bg-white focus:border-emerald-500" />
+          </div>
+          <div class="flex items-end">
+            <button type="submit" class="w-full py-2 px-3 rounded-xl bg-emerald-700 text-white text-xs font-bold hover:bg-emerald-800 transition">حفظ الهدف ✓</button>
+          </div>
+        </form>
+
+        <!-- Smart Goal Plan Summary & Safety Note -->
+        <div id="goal-plan-box" class="p-3 rounded-xl bg-emerald-50/70 border border-emerald-100 text-xs text-emerald-950 space-y-1.5 leading-relaxed"></div>
+
+        <!-- Progress Bar toward Goal -->
+        <div class="space-y-1">
+          <div class="flex items-center justify-between text-xs">
+            <span class="font-bold text-slate-700">التقدم نحو هدفك</span>
+            <span id="goal-pct-text" class="font-extrabold text-emerald-700">0%</span>
+          </div>
+          <div class="w-full h-3 bg-slate-100 rounded-full overflow-hidden">
+            <div id="goal-progress-bar" class="h-full bg-gradient-to-l from-emerald-600 to-teal-500 rounded-full transition-all duration-500" style="width: 0%"></div>
+          </div>
+        </div>
+
+        <!-- Mini Milestones Strip -->
+        <div id="goal-milestones-strip" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5"></div>
+      </div>
       <div class="grid grid-cols-3 gap-2.5">
         <div class="bg-white rounded-2xl p-3.5 shadow-sm border border-emerald-100 text-center">
           <p class="text-[11px] text-slate-500">الوزن الحالي</p>
@@ -383,7 +498,7 @@
           <p class="text-[11px] text-slate-400">كجم</p>
         </div>
         <div class="bg-white rounded-2xl p-3.5 shadow-sm border border-emerald-100 text-center">
-          <p class="text-[11px] text-slate-500">متبقي لـ 55 كجم</p>
+          <p id="weight-rem-label" class="text-[11px] text-slate-500">متبقي لـ 55 كجم</p>
           <p id="weight-rem-val" class="text-xl font-extrabold text-amber-700 mt-0.5">10.0</p>
           <p class="text-[11px] text-slate-400">كجم</p>
         </div>
@@ -651,6 +766,7 @@
           syncUrl: '',
           geminiKey: '',
           dayCutoffHour: 6,
+          goal: { targetWeight: 55.0, months: 4.5, label: 'الهدف الأول (55 كجم)' },
           daySettings: {
             [TODAY]: { dayType: 'عادي', gym: false, water: 0, wakeTime: '', completed: false, celebratedProtein: false, celebratedWater: false }
           },
@@ -667,6 +783,7 @@
           if (!raw) return defaultState();
           const parsed = JSON.parse(raw);
           if (typeof parsed.dayCutoffHour !== 'number') parsed.dayCutoffHour = 6;
+          if (!parsed.goal || !parsed.goal.targetWeight) parsed.goal = { targetWeight: 55.0, months: 4.5, label: 'الهدف الأول (55 كجم)' };
           TODAY = getLogicalDateStr(parsed.dayCutoffHour);
           if (!parsed.daySettings) parsed.daySettings = {};
           if (!parsed.daySettings[TODAY]) parsed.daySettings[TODAY] = { dayType: 'عادي', gym: false, water: 0, wakeTime: '', completed: false, celebratedProtein: false, celebratedWater: false };
@@ -1070,12 +1187,68 @@
         `).join('');
       }
 
+      function renderGoalPlanner(latestWeight) {
+        const g = state.goal || { targetWeight: 55.0, months: 4.5, label: 'الهدف الأول' };
+        const targetW = Number(g.targetWeight) || 55.0;
+        const months = Math.max(1, Number(g.months) || 3);
+        const weeks = Math.round(months * 4.33);
+        const toLose = Math.max(0, Math.round((latestWeight - targetW) * 10) / 10);
+        const weeklyRate = weeks > 0 ? Math.round((toLose / weeks) * 100) / 100 : 0;
+        const neededDeficit = Math.round((weeklyRate * 7700) / 7);
+        const TDEE = 1820;
+        const rawDailyCals = TDEE - neededDeficit;
+        const safeDailyCals = Math.max(1250, Math.min(1700, rawDailyCals));
+        const safeWeeklyLoss = Math.round((((TDEE - safeDailyCals) * 7) / 7700) * 100) / 100;
+        const realisticWeeks = safeWeeklyLoss > 0 ? Math.ceil(toLose / safeWeeklyLoss) : 0;
+        const realisticMonths = Math.round((realisticWeeks / 4.33) * 10) / 10;
+
+        document.getElementById('goal-active-badge').textContent = `هدف ${targetW} كجم`;
+        document.getElementById('weight-rem-label').textContent = `متبقي لـ ${targetW} كجم`;
+        document.getElementById('goal-target-weight').value = targetW;
+        document.getElementById('goal-months').value = months;
+
+        const box = document.getElementById('goal-plan-box');
+        if (toLose <= 0) {
+          box.innerHTML = `<p class="font-extrabold text-emerald-800">🎉 مبروك يا بطلة! وصلتي لهدفك (${targetW} كجم)! تقدري تختاري هدف جديد فوق.</p>`;
+        } else if (rawDailyCals < 1200) {
+          box.innerHTML = `
+            <p><strong>المطلوب:</strong> نزول <strong>${toLose} كجم</strong> في ${months} شهور (~${weeklyRate} كجم/أسبوع).</p>
+            <p class="text-amber-800 font-semibold">⚠️ عشان صحتك وشعرك وعضلاتك، مينفعش ننزل تحت 1,250 سعرة. بالنظام المرن الآمن (متوسط 1,350 سعرة/يوم) هتنزلي ~0.45 كجم/أسبوع وتوصلي لـ <strong>${targetW} كجم</strong> في حوالي <strong>${realisticMonths} شهور</strong> من غير حرمان.</p>
+          `;
+        } else {
+          box.innerHTML = `
+            <p><strong>خطتك:</strong> نزول <strong>${toLose} كجم</strong> في <strong>${months} شهور</strong> (معدل صحي ~${weeklyRate} كجم/أسبوع).</p>
+            <p class="text-emerald-800 font-semibold">✓ ده معدل ممتاز وآمن تماماً — التزمي بمتوسط <strong>${safeDailyCals.toLocaleString('en-US')} سعرة/يوم</strong> (أو نظامك المرن 1,250 عادي / 1,600 مرن) وهتوصلي في ميعادك!</p>
+          `;
+        }
+
+        const totalSpan = Math.max(0.5, START_WEIGHT - targetW);
+        const lostSoFar = Math.max(0, START_WEIGHT - latestWeight);
+        const pct = Math.min(100, Math.max(0, Math.round((lostSoFar / totalSpan) * 100)));
+        document.getElementById('goal-pct-text').textContent = `${pct}%`;
+        document.getElementById('goal-progress-bar').style.width = `${pct}%`;
+
+        // Build milestones every 2 kg from START_WEIGHT down to targetW
+        const steps = [];
+        for (let w = START_WEIGHT - 2; w > targetW + 0.4; w -= 2) {
+          steps.push(Math.round(w * 10) / 10);
+        }
+        steps.push(targetW);
+        document.getElementById('goal-milestones-strip').innerHTML = steps.map((mw, idx) => {
+          const reached = latestWeight <= mw;
+          const isFinal = idx === steps.length - 1;
+          return `<span class="px-2.5 py-1 rounded-full text-[11px] font-bold shrink-0 border ${reached ? 'bg-emerald-600 text-white border-emerald-600' : 'bg-slate-50 text-slate-600 border-slate-200'}">${reached ? '✓ ' : (isFinal ? '🏆 ' : '')}${mw} كجم</span>`;
+        }).join('');
+      }
+
       function renderWeight() {
         const sorted = [...state.weights].sort((a, b) => a.date.localeCompare(b.date));
         const latest = sorted[sorted.length - 1];
+        const targetW = (state.goal && Number(state.goal.targetWeight)) || GOAL_WEIGHT;
         const diff = Math.round((latest.weight - START_WEIGHT) * 10) / 10;
-        const rem = Math.max(0, Math.round((latest.weight - GOAL_WEIGHT) * 10) / 10);
+        const rem = Math.max(0, Math.round((latest.weight - targetW) * 10) / 10);
 
+        renderGoalPlanner(latest.weight);
         document.getElementById('current-weight-val').textContent = latest.weight.toFixed(1);
         document.getElementById('weight-diff-val').textContent = (diff > 0 ? '+' : '') + diff.toFixed(1);
         document.getElementById('weight-rem-val').textContent = rem.toFixed(1);
@@ -1117,8 +1290,8 @@
                 pointBackgroundColor: '#047857'
               },
               {
-                label: 'الهدف الأول (55 كجم)',
-                data: sorted.map(() => GOAL_WEIGHT),
+                label: `هدفك (${targetW} كجم)`,
+                data: sorted.map(() => targetW),
                 borderColor: '#f59e0b',
                 borderDash: [6, 6],
                 pointRadius: 0,
@@ -1193,10 +1366,35 @@
         `).join('');
       }
 
+      function addHoursToTimeStr(timeStr, addHrs) {
+        if (!timeStr || !timeStr.includes(':')) return null;
+        const parts = timeStr.split(':').map(Number);
+        const totalMin = ((parts[0] * 60 + parts[1] + Math.round(addHrs * 60)) % 1440 + 1440) % 1440;
+        const h24 = Math.floor(totalMin / 60);
+        const m = totalMin % 60;
+        const period = h24 >= 12 ? 'م' : 'ص';
+        const h12 = h24 % 12 === 0 ? 12 : h24 % 12;
+        return `${h12}:${String(m).padStart(2, '0')} ${period}`;
+      }
+
+      function renderMealSchedule() {
+        const wake = getTodaySetting().wakeTime;
+        if (!wake) {
+          document.getElementById('sched-breakfast').textContent = 'خلال ساعة';
+          document.getElementById('sched-lunch').textContent = 'بعد 4–5 س';
+          document.getElementById('sched-dinner').textContent = 'قبل النوم بـ 3 س';
+          return;
+        }
+        document.getElementById('sched-breakfast').textContent = addHoursToTimeStr(wake, 1);
+        document.getElementById('sched-lunch').textContent = addHoursToTimeStr(wake, 5.5);
+        document.getElementById('sched-dinner').textContent = addHoursToTimeStr(wake, 10);
+      }
+
       function renderAll() {
         renderHeader();
         renderTodaySummary();
         renderDailyTracker();
+        renderMealSchedule();
         renderMealSuggestions();
         renderFoodCatalog();
         renderCravings();
@@ -1377,7 +1575,15 @@
         saveState();
         renderWeight();
         e.target.reset();
-        showToast(`تم تسجيل وزنك (${val.toFixed(1)} كجم) ✓`);
+        const activeGoalW = (state.goal && Number(state.goal.targetWeight)) || GOAL_WEIGHT;
+        if (val <= activeGoalW) {
+          openCelebrationModal('🏆 مبروك يا بطلة! وصلتي لهدفك!', `وزنك وصل لـ ${val.toFixed(1)} كجم وحققتي هدفك بصحتك ومن غير حرمان!`);
+        } else if (val < START_WEIGHT) {
+          fireConfetti();
+          showToast(`عاش! وزنك نزل لـ ${val.toFixed(1)} كجم 🎉`);
+        } else {
+          showToast(`تم تسجيل وزنك (${val.toFixed(1)} كجم) ✓`);
+        }
       });
 
 
@@ -1608,7 +1814,12 @@
         const setting = getTodaySetting();
         setting.wakeTime = e.target.value;
         saveState();
-        showToast('تم حفظ بداية يومك ✓');
+        renderMealSchedule();
+        showToast('تم حفظ بداية يومك وظبط مواعيد وجباتك ✓');
+      });
+
+      document.getElementById('toggle-tips-btn').addEventListener('click', () => {
+        document.getElementById('trusted-tips-body').classList.toggle('hidden');
       });
 
       document.getElementById('wake-now-btn').addEventListener('click', () => {
@@ -1619,7 +1830,8 @@
         setting.wakeTime = `${hh}:${mm}`;
         saveState();
         renderHeader();
-        showToast(`صباح الفل! سجلنا بداية يومك الساعة ${hh}:${mm} ☀️`);
+        renderMealSchedule();
+        showToast(`صباح الفل! سجلنا بداية يومك الساعة ${hh}:${mm} وظبطنا مواعيد وجباتك ☀️`);
       });
 
       document.getElementById('day-cutoff-select').addEventListener('change', (e) => {
@@ -1675,6 +1887,39 @@
         };
         reader.readAsText(file);
         e.target.value = '';
+      });
+
+      document.getElementById('goal-presets').addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-goal-preset]');
+        if (!btn) return;
+        const type = btn.getAttribute('data-goal-preset');
+        if (type === '3m') {
+          state.goal = { targetWeight: 58.5, months: 3, label: 'تحدي 3 شهور' };
+        } else if (type === '55') {
+          state.goal = { targetWeight: 55.0, months: 4.5, label: 'الهدف الأول' };
+        } else if (type === '50') {
+          state.goal = { targetWeight: 50.0, months: 7.5, label: 'الهدف النهائي' };
+        }
+        document.querySelectorAll('.goal-preset-btn').forEach((b) => {
+          const active = b.getAttribute('data-goal-preset') === type;
+          b.className = active
+            ? 'goal-preset-btn py-2 px-2 rounded-xl border border-emerald-600 bg-emerald-700 text-white font-bold transition'
+            : 'goal-preset-btn py-2 px-2 rounded-xl border border-emerald-200 bg-emerald-50/70 text-emerald-900 font-bold hover:bg-emerald-100 transition';
+        });
+        saveState();
+        renderWeight();
+        showToast(`تم تفعيل ${state.goal.label} (${state.goal.targetWeight} كجم) 🎯`);
+      });
+
+      document.getElementById('custom-goal-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const tw = parseFloat(document.getElementById('goal-target-weight').value);
+        const mo = parseFloat(document.getElementById('goal-months').value);
+        if (!tw || !mo) return;
+        state.goal = { targetWeight: tw, months: mo, label: 'هدف مخصص' };
+        saveState();
+        renderWeight();
+        showToast(`تم حفظ هدفك المخصص (${tw} كجم في ${mo} شهور) 🎯`);
       });
 
       // Init
