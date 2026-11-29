@@ -1,4 +1,4 @@
-const CACHE_NAME = 'nasma-pwa-v7';
+const CACHE_NAME = 'nasma-pwa-v9';
 const ASSETS = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', (event) => {
@@ -15,9 +15,10 @@ self.addEventListener('activate', (event) => {
   self.clients.claim();
 });
 
-// Network-First: pulls latest GitHub updates automatically when online, falls back to cache offline
+// Same-origin Network-First ONLY (never intercept Firebase, Google Auth, or CDN requests)
 self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET') return;
+  if (!event.request.url.startsWith(self.location.origin)) return;
   event.respondWith(
     fetch(event.request)
       .then((resp) => {

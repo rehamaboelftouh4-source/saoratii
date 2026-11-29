@@ -407,32 +407,10 @@
           </select>
         </div>
 
-        <!-- Camera & Smart Auto-Fill -->
-        <div class="p-3 rounded-xl bg-purple-50/70 border border-purple-200 space-y-2.5">
-          <div class="flex flex-wrap items-center gap-2">
-            <input id="camera-file-input" type="file" accept="image/*" capture="environment" class="hidden" />
-            <button id="open-camera-btn" type="button" class="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-purple-700 text-white text-xs font-bold hover:bg-purple-800 transition shrink-0">
-              <i data-lucide="camera" class="w-4 h-4"></i>
-              صوّري أكلك 📸
-            </button>
-            <div class="flex-1 min-w-[160px] flex gap-1.5">
-              <input id="smart-autofill-input" type="text" placeholder="أو اكتبي أي أكلة (٢ بيضة + نص رغيف)" class="flex-1 px-2.5 py-2 text-xs bg-white border border-purple-200 rounded-xl outline-none focus:border-purple-500" />
-              <button id="smart-autofill-btn" type="button" class="px-3 py-2 rounded-xl bg-amber-500 text-white text-xs font-bold hover:bg-amber-600 transition shrink-0">املى تلقائي ✨</button>
-            </div>
-          </div>
-
-          <div id="camera-preview-box" class="hidden space-y-2 pt-1">
-            <div class="flex items-center gap-3">
-              <img id="camera-preview-img" src="" alt="صورة الأكل" class="w-20 h-20 rounded-xl object-cover border border-purple-200 shrink-0" />
-              <div class="flex-1 space-y-1.5">
-                <p id="camera-status-text" class="text-[11px] font-bold text-purple-950">تم التقاط صورة طبقك! اضغطي تحليل تلقائي أو اكتبي اسم الأكلة فوق.</p>
-                <div class="flex flex-wrap gap-1.5">
-                  <button id="analyze-photo-btn" type="button" class="px-3 py-1.5 rounded-lg bg-purple-700 text-white text-[11px] font-bold hover:bg-purple-800 transition">تحليل الصورة بالذكاء الاصطناعي ✨</button>
-                  <button id="clear-photo-btn" type="button" class="px-2.5 py-1.5 rounded-lg bg-white border border-slate-200 text-slate-600 text-[11px] font-bold hover:bg-slate-50 transition">إلغاء</button>
-                </div>
-              </div>
-            </div>
-          </div>
+        <!-- Smart Auto-Fill Bar -->
+        <div class="p-3 rounded-xl bg-purple-50/70 border border-purple-200 flex flex-wrap items-center gap-2">
+          <input id="smart-autofill-input" type="text" placeholder="اكتبي أي أكلة (٢ بيضة + نص رغيف، كاجو، شاورما...)" class="flex-1 min-w-[170px] px-3 py-2 text-xs bg-white border border-purple-200 rounded-xl outline-none focus:border-purple-500" />
+          <button id="smart-autofill-btn" type="button" class="px-3.5 py-2 rounded-xl bg-amber-500 text-white text-xs font-bold hover:bg-amber-600 transition shrink-0">املى تلقائي ✨</button>
         </div>
 
         <!-- Search Input -->
@@ -739,21 +717,6 @@
           </button>
         </form>
       </div>
-      <!-- Optional Gemini Vision Key for Automatic Photo Calorie Analysis -->
-      <div class="bg-white rounded-2xl p-4 shadow-sm border border-purple-100 space-y-2.5">
-        <h2 class="text-sm font-extrabold text-purple-950 flex items-center gap-1.5">
-          <i data-lucide="camera" class="w-4 h-4 text-purple-600"></i>
-          تحليل صور الأكل بالذكاء الاصطناعي (اختياري)
-        </h2>
-        <p class="text-xs text-slate-600 leading-relaxed">
-          الملء التلقائي بالكلام شغال دايماً من غير أي إعدادات. ولو حبيتي الكاميرا تحلل صورة الطبق أوتوماتيك لوحدها، حطي مفتاح <strong>Gemini API</strong> المجاني هنا (بيتحفظ على موبايلك بس):
-        </p>
-        <form id="gemini-key-form" class="flex gap-2">
-          <input id="gemini-api-key" type="password" dir="ltr" placeholder="AIzaSy..." class="flex-1 px-3 py-2 text-xs bg-slate-50 border border-slate-200 rounded-xl outline-none focus:bg-white focus:border-purple-500" />
-          <button type="submit" class="px-4 py-2 rounded-xl bg-purple-700 text-white text-xs font-bold hover:bg-purple-800 transition shrink-0">حفظ</button>
-        </form>
-      </div>
-
       <!-- Local Backup & Export -->
       <div class="bg-white rounded-2xl p-4 shadow-sm border border-purple-100 space-y-3">
         <h3 class="text-sm font-extrabold text-purple-950 flex items-center gap-1.5">
@@ -782,37 +745,6 @@
 
     <!-- TAB 5: AI COACH CHAT & MONTHLY HISTORY -->
     <section id="panel-coach" class="tab-panel space-y-4">
-      <!-- AI Nutrition Coach Chat -->
-      <div class="bg-white rounded-2xl p-4 shadow-sm border border-purple-100 space-y-3">
-        <div class="flex items-center justify-between gap-2">
-          <div>
-            <h2 class="text-sm font-extrabold text-purple-950 flex items-center gap-1.5">
-              <i data-lucide="message-circle-heart" class="w-4 h-4 text-purple-600"></i>
-              اسألي نسمة (مستشارتك الذكية)
-            </h2>
-            <p class="text-[11px] text-slate-500">اسأليني ينفع أزود أكلة؟ آكل إيه بالليل؟ أو خدي رأيي في يومك</p>
-          </div>
-          <button id="clear-chat-btn" type="button" class="text-[11px] font-bold text-slate-400 hover:text-rose-600">مسح</button>
-        </div>
-
-        <!-- Quick Question Chips -->
-        <div id="coach-quick-prompts" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
-          <button type="button" data-q="ينفع أزود كيس شيبسي دلوقتي؟" class="px-2.5 py-1 rounded-full bg-purple-50 text-purple-800 text-[11px] font-bold shrink-0 hover:bg-purple-100">ينفع أزود شيبسي؟</button>
-          <button type="button" data-q="جعانة بالليل آكل إيه من غير ما أبوظ الدايت؟" class="px-2.5 py-1 rounded-full bg-purple-50 text-purple-800 text-[11px] font-bold shrink-0 hover:bg-purple-100">جعانة بالليل آكل إيه؟</button>
-          <button type="button" data-q="تقييمك ليومي لحد دلوقتي إيه؟" class="px-2.5 py-1 rounded-full bg-purple-50 text-purple-800 text-[11px] font-bold shrink-0 hover:bg-purple-100">تقييم يومي دلوقتي</button>
-          <button type="button" data-q="نفسي في حاجة مسكرة أعمل إيه؟" class="px-2.5 py-1 rounded-full bg-purple-50 text-purple-800 text-[11px] font-bold shrink-0 hover:bg-purple-100">نفسي في حلو</button>
-        </div>
-
-        <!-- Chat Messages Box -->
-        <div id="coach-chat-messages" class="space-y-2.5 max-h-72 overflow-y-auto p-2.5 rounded-2xl bg-purple-50/40 border border-purple-100/70"></div>
-
-        <!-- Chat Input Form -->
-        <form id="coach-chat-form" class="flex gap-2">
-          <input id="coach-chat-input" type="text" required placeholder="اكتبي سؤالك هنا (مثلاً: ينفع آكل قطعة كنافة؟)" class="flex-1 px-3 py-2.5 text-xs bg-slate-50 border border-slate-200 rounded-xl outline-none focus:bg-white focus:border-purple-500" />
-          <button type="submit" class="px-4 py-2.5 rounded-xl bg-purple-700 text-white text-xs font-bold hover:bg-purple-800 transition shrink-0">إرسال</button>
-        </form>
-      </div>
-
       <!-- Monthly Calendar & Past Days History -->
       <div class="bg-white rounded-2xl p-4 shadow-sm border border-purple-100 space-y-3">
         <div class="flex items-center justify-between gap-2">
@@ -842,8 +774,8 @@
         <span class="text-[11px]">اليوم</span>
       </button>
       <button type="button" data-tab="coach" class="nav-btn py-2.5 flex flex-col items-center gap-1 text-slate-400 font-semibold">
-        <i data-lucide="message-circle-heart" class="w-5 h-5"></i>
-        <span class="text-[11px]">اسألي</span>
+        <i data-lucide="calendar-days" class="w-5 h-5"></i>
+        <span class="text-[11px]">سجلي</span>
       </button>
       <button type="button" data-tab="cravings" class="nav-btn py-2.5 flex flex-col items-center gap-1 text-slate-400 font-semibold">
         <i data-lucide="sparkles" class="w-5 h-5"></i>
@@ -1334,6 +1266,7 @@
         applyProfileTargets();
       renderAll();
       initFirebase();
+      window.addEventListener("load", () => { if (!fbAuth) initFirebase(); });
       if (fastingInterval) clearInterval(fastingInterval);
       fastingInterval = setInterval(() => {
         if (state.fasting && state.fasting.active) renderFastingTimer();
@@ -1676,7 +1609,6 @@
           renderWeight();
           renderMeasurements();
         } else if (tabName === 'coach') {
-          renderCoachChat();
           renderMonthlyHistory();
         }
         if (window.lucide) lucide.createIcons();
@@ -2046,7 +1978,22 @@
         { keys: ['موز', 'موزة'], name: 'موزة', kcal: 105, p: 1.3, c: 27, f: 0.3 },
         { keys: ['نسكافيه', 'كوفي', 'قهوة بلبن', 'لاتيه'], name: 'كوب نسكافيه/لاتيه بلبن', kcal: 80, p: 4.5, c: 10, f: 2 },
         { keys: ['شاي بلبن'], name: 'كوب شاي بلبن', kcal: 75, p: 2.5, c: 12, f: 2 },
-        { keys: ['سلطة', 'سلطه', 'خيار'], name: 'طبق سلطة خضراء', kcal: 50, p: 2, c: 10, f: 0.5 }
+        { keys: ['سلطة', 'سلطه', 'خيار'], name: 'طبق سلطة خضراء', kcal: 50, p: 2, c: 10, f: 0.5 },
+        { keys: ['كاجو', 'مكسرات', 'لوز', 'بندق', 'فستق', 'سوداني'], name: 'قبضة مكسرات / كاجو (30 جم)', kcal: 170, p: 5, c: 9, f: 14 },
+        { keys: ['لب', 'سوبر', 'سوري'], name: 'حفنة لب (30 جم)', kcal: 165, p: 6, c: 6, f: 14 },
+        { keys: ['تمر', 'بلح'], name: 'تمرة واحدة', kcal: 25, p: 0.2, c: 6.5, f: 0 },
+        { keys: ['فطير'], name: 'قطعة فطير مشلتت', kcal: 380, p: 7, c: 42, f: 20 },
+        { keys: ['حواوشي'], name: 'نص رغيف حواوشي', kcal: 360, p: 18, c: 32, f: 18 },
+        { keys: ['كبدة', 'كبده'], name: 'ساندوتش كبدة', kcal: 310, p: 19, c: 34, f: 11 },
+        { keys: ['سجق'], name: 'ساندوتش سجق', kcal: 370, p: 15, c: 34, f: 19 },
+        { keys: ['آيس كريم', 'ايس كريم'], name: 'بولة آيس كريم', kcal: 160, p: 2.5, c: 20, f: 8 },
+        { keys: ['كيك', 'جاتوه', 'دونات', 'مولتو'], name: 'قطعة كيك / معجنات', kcal: 260, p: 4, c: 36, f: 11 },
+        { keys: ['بطاطا'], name: 'بطاطا مشوية متوسطة', kcal: 140, p: 2.5, c: 32, f: 0.2 },
+        { keys: ['ترمس', 'حمص'], name: 'كوب ترمس / حمص الشام', kcal: 130, p: 9, c: 18, f: 2.5 },
+        { keys: ['فشار'], name: 'طبق فشار هوائي كبير', kcal: 90, p: 3, c: 18, f: 1 },
+        { keys: ['عدس'], name: 'طبق شوربة عدس', kcal: 180, p: 10, c: 28, f: 3 },
+        { keys: ['مسقعة', 'مسقعه'], name: 'طبق مسقعة متوسط', kcal: 240, p: 6, c: 22, f: 14 },
+        { keys: ['ملوخية', 'ملوخيه'], name: 'طبق ملوخية', kcal: 95, p: 4, c: 9, f: 4.5 }
       ];
 
       function normalizeArabicDigits(str) {
@@ -2105,71 +2052,6 @@
         form.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
       }
 
-      let currentPhotoBase64 = '';
-      let currentPhotoMime = 'image/jpeg';
-
-      document.getElementById('open-camera-btn').addEventListener('click', () => {
-        document.getElementById('camera-file-input').click();
-      });
-
-      document.getElementById('camera-file-input').addEventListener('change', (e) => {
-        const file = e.target.files && e.target.files[0];
-        if (!file) return;
-        currentPhotoMime = file.type || 'image/jpeg';
-        const reader = new FileReader();
-        reader.onload = () => {
-          const result = String(reader.result || '');
-          document.getElementById('camera-preview-img').src = result;
-          currentPhotoBase64 = result.includes(',') ? result.split(',')[1] : '';
-          document.getElementById('camera-preview-box').classList.remove('hidden');
-          document.getElementById('camera-status-text').textContent = state.geminiKey
-            ? 'الصورة جاهزة! اضغطي "تحليل الصورة" لملء السعرات والماكروز تلقائياً.'
-            : 'الصورة جاهزة! اضغطي تحليل (لو حطيتي مفتاح Gemini) أو اكتبي اسم الأكلة فوق واضغطي "املى تلقائي ✨".';
-        };
-        reader.readAsDataURL(file);
-      });
-
-      document.getElementById('clear-photo-btn').addEventListener('click', () => {
-        currentPhotoBase64 = '';
-        document.getElementById('camera-file-input').value = '';
-        document.getElementById('camera-preview-box').classList.add('hidden');
-      });
-
-      document.getElementById('analyze-photo-btn').addEventListener('click', async () => {
-        if (!currentPhotoBase64) return;
-        if (!state.geminiKey) {
-          showToast('حطي مفتاح Gemini المجاني في تبويب "الإعدادات" أو استخدمي "املى تلقائي ✨"');
-          return;
-        }
-        const statusEl = document.getElementById('camera-status-text');
-        statusEl.textContent = 'جاري تحليل صورة الأكل وحساب السعرات...';
-        try {
-          const resp = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(state.geminiKey)}`, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({
-              contents: [{
-                parts: [
-                  { text: 'حلل صورة الأكل دي وقدّر اسم الأكلة بالعربي المصري والسعرات والبروتين والكارب والدهون. رجّع JSON فقط بالشكل ده بدون أي نص تاني: {"name":"اسم الأكلة والكمية","kcal":350,"p":20,"c":30,"f":12}' },
-                  { inline_data: { mime_type: currentPhotoMime, data: currentPhotoBase64 } }
-                ]
-              }]
-            })
-          });
-          const json = await resp.json();
-          const txt = json && json.candidates && json.candidates[0] && json.candidates[0].content && json.candidates[0].content.parts && json.candidates[0].content.parts[0] ? json.candidates[0].content.parts[0].text : '';
-          const match = txt.match(/\{[\s\S]*\}/);
-          if (!match) throw new Error('no json');
-          const parsed = JSON.parse(match[0]);
-          fillCustomForm(parsed);
-          statusEl.textContent = `تم التحليل بنجاح! راجعي البيانات واضغطي "إضافة وتسجيل" ✓`;
-          showToast('تم ملء السعرات والماكروز من الصورة تلقائياً ✨');
-        } catch (err) {
-          statusEl.textContent = 'تعذر تحليل الصورة تلقائياً — اكتبي اسم الأكلة فوق واضغطي "املى تلقائي ✨".';
-          showToast('جربي الملء التلقائي بالكلام فوق');
-        }
-      });
-
       document.getElementById('smart-autofill-btn').addEventListener('click', () => {
         const text = document.getElementById('smart-autofill-input').value.trim();
         if (!text) {
@@ -2221,12 +2103,6 @@
         showToast(state.dayCutoffHour > 0 ? `وضع السهر شغال: يومك مكمل لحد ${state.dayCutoffHour}:00 ص 🌙` : 'تم ضبط نهاية اليوم على 12:00 ص');
       });
 
-      document.getElementById('gemini-key-form').addEventListener('submit', (e) => {
-        e.preventDefault();
-        state.geminiKey = document.getElementById('gemini-api-key').value.trim();
-        saveState();
-        showToast(state.geminiKey ? 'تم حفظ مفتاح تحليل الصور ✓' : 'تم مسح المفتاح');
-      });
 
       document.getElementById('export-backup-btn').addEventListener('click', () => {
         const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
@@ -2359,37 +2235,55 @@
         }
       }
 
+      let fbInitError = '';
       function initFirebase() {
         try {
-          if (typeof window.firebase === 'undefined') return;
+          if (typeof window.firebase === 'undefined') {
+            fbInitError = 'مكتبة Firebase لم تتحمل بعد — تأكدي من الإنترنت واعملي Refresh';
+            return false;
+          }
           if (!window.firebase.apps.length) {
             window.firebase.initializeApp(FIREBASE_CONFIG);
           }
           fbAuth = window.firebase.auth();
           fbDb = window.firebase.firestore();
+          fbInitError = '';
           fbAuth.onAuthStateChanged((user) => {
             updateAuthUI(user);
             if (user) loadUserCloudData(user);
           });
+          fbAuth.getRedirectResult().catch(() => {});
+          return true;
         } catch (err) {
-          // Graceful fallback to localStorage if offline or sandboxed
+          fbInitError = (err && err.message) ? err.message : 'خطأ في تهيئة Firebase';
+          return false;
         }
       }
 
       async function handleGoogleSignIn() {
         if (!fbAuth) {
-          showToast('افتحي التطبيق من رابط GitHub على موبايلك لتسجيل الدخول بجوجل');
+          initFirebase();
+        }
+        if (!fbAuth) {
+          showToast(fbInitError || 'تأكدي من الاتصال بالإنترنت واعملي تحديث للصفحة');
           return;
         }
         try {
           const provider = new window.firebase.auth.GoogleAuthProvider();
           await fbAuth.signInWithPopup(provider);
         } catch (err) {
-          try {
-            const provider = new window.firebase.auth.GoogleAuthProvider();
-            await fbAuth.signInWithRedirect(provider);
-          } catch (e2) {
-            showToast('تعذر فتح تسجيل دخول جوجل — تأكدي من فتح التطبيق من رابط GitHub');
+          const code = (err && err.code) || '';
+          if (code === 'auth/popup-blocked' || code === 'auth/operation-not-supported-in-this-environment') {
+            try {
+              const provider = new window.firebase.auth.GoogleAuthProvider();
+              await fbAuth.signInWithRedirect(provider);
+              return;
+            } catch (e2) {}
+          }
+          if (code === 'auth/unauthorized-domain') {
+            showToast('أضيفي rehamaboelftouh4-source.github.io في Authorized domains بـ Firebase');
+          } else {
+            showToast('تعذر الدخول: ' + (code || 'تأكدي من تفعيل Google في Firebase'));
           }
         }
       }
@@ -2554,98 +2448,6 @@
         `).join('');
       }
 
-      function renderCoachChat() {
-        const msgs = Array.isArray(state.chatHistory) && state.chatHistory.length ? state.chatHistory : [
-          { role: 'bot', text: 'أهلاً يا جميلة ✨ اسأليني أي سؤال عن أكلك وهرد عليكي حسب المتبقي من سعراتك!' }
-        ];
-        const box = document.getElementById('coach-chat-messages');
-        box.innerHTML = msgs.map((m) => `
-          <div class="flex ${m.role === 'user' ? 'justify-start' : 'justify-end'}">
-            <div class="max-w-[85%] px-3 py-2 rounded-2xl text-xs leading-relaxed ${m.role === 'user' ? 'bg-purple-700 text-white rounded-br-sm' : 'bg-white border border-purple-100 text-slate-800 rounded-bl-sm shadow-sm'}">
-              ${m.text}
-            </div>
-          </div>
-        `).join('');
-        box.scrollTop = box.scrollHeight;
-      }
-
-      function generateLocalCoachReply(question) {
-        const setting = getTodaySetting();
-        const target = setting.dayType === 'مرن' ? FLEX_TARGET : NORMAL_TARGET;
-        const todayMeals = state.meals.filter((m) => m.date === TODAY);
-        const consumed = todayMeals.reduce((s, m) => s + Number(m.kcal || 0), 0);
-        const totalP = Math.round(todayMeals.reduce((s, m) => s + Number(m.p || 0), 0) * 10) / 10;
-        const rem = target - consumed;
-        const remP = Math.max(0, Math.round(PROTEIN_TARGET - totalP));
-        const q = question.toLowerCase();
-
-        // Check if she's asking about adding a specific food
-        const est = smartEstimateFromText(question);
-        if (est && est.kcal > 0) {
-          if (est.kcal <= rem) {
-            return `أيوة ينفع طبعاً! 😊 "${est.name}" حوالي ${est.kcal} سعرة (بروتين ${est.p} جم)، وهيفضلك بعده ${rem - est.kcal} سعرة من يومك. استمتعي بيه من غير أي ذنب!`;
-          } else if (setting.dayType === 'عادي' && consumed + est.kcal <= FLEX_TARGET) {
-            return `"${est.name}" حوالي ${est.kcal} سعرة، وده هيعدي اليوم العادي بـ ${est.kcal - rem} سعرة. بس لو نفسك فيه أوي، حولي النهاردة ليوم مرن (1,600) وهيبقى جوه الحسابات تماماً ✨`;
-          } else {
-            return `بصراحة "${est.name}" حوالي ${est.kcal} سعرة والمتبقي ليكي دلوقتي ${rem} سعرة بس — الأفضل تاخدي نص الكمية أو تستبدليه بحاجة أخف زي فشار هوائي (90 سعرة) أو زبادي يوناني (110 سعرة) عشان تكملي يومك صح 💪`;
-          }
-        }
-
-        if (q.includes('تقييم') || q.includes('يومي')) {
-          return `تقييم يومك لحد دلوقتي: أكلتي ${consumed} من ${target} سعرة (متبقي ${rem} سعرة)، وبروتينك ${totalP} من ${PROTEIN_TARGET} جم، وشربتي ${setting.water || 0} من 8 أكواب مية. ${remP > 30 ? `ركزي في الوجبة الجاية على بروتين عالي (${remP} جم فاضلين) عشان تشبعي!` : 'ماشية ممتاز يا بطلة، كمّلي كده! 🏆'}`;
-        }
-        if (q.includes('بالليل') || q.includes('جعانة') || q.includes('سناك')) {
-          return `لو جعانة بالليل ومتبقيلك ${rem} سعرة: أنسب حاجة مشبعة وخفيفة هي زبادي يوناني بالقرفة (110 سعرة) أو خيار وجزر بالليمون (45 سعرة) أو طبق فشار هوائي (90 سعرة) مع كوباية مية أو ينسون دافي 🌙`;
-        }
-        if (q.includes('مسكر') || q.includes('حلو') || q.includes('شوكولاتة')) {
-          return `لما نفسك تروح للمسكر ${setting.periodMode ? '(وده طبيعي جداً أيام البريود 🌸)' : ''}: خدي مكعبين شوكولاتة دارك (110 سعرة) مع قهوة، أو كوب جيلي دايت (20 سعرة)، أو زبادي يوناني برشة قرفة وفانيليا — هيرضي نفسك وميبوّظش يومك!`;
-        }
-        return `متبقيلك النهاردة ${rem} سعرة و${remP} جم بروتين (${setting.dayType === 'مرن' ? 'يوم مرن' : 'يوم عادي'}). لو بتفكري تزودي أكلة معينة اكتبيلي اسمها (زي "ينفع آكل كيس شيبسي؟" أو "قطعة بسبوسة") وهقولك فوراً ينفع ولا لأ! ✨`;
-      }
-
-      async function askCoachAI(question) {
-        if (!Array.isArray(state.chatHistory)) state.chatHistory = [];
-        state.chatHistory.push({ role: 'user', text: question });
-        renderCoachChat();
-
-        const setting = getTodaySetting();
-        const target = setting.dayType === 'مرن' ? FLEX_TARGET : NORMAL_TARGET;
-        const todayMeals = state.meals.filter((m) => m.date === TODAY);
-        const consumed = todayMeals.reduce((s, m) => s + Number(m.kcal || 0), 0);
-        const totalP = Math.round(todayMeals.reduce((s, m) => s + Number(m.p || 0), 0) * 10) / 10;
-
-        if (state.geminiKey) {
-          state.chatHistory.push({ role: 'bot', text: 'بفكرلك ثانية...' });
-          renderCoachChat();
-          try {
-            const sysContext = `أنتِ "نسمة"، مستشارة تغذية مصرية لطيفة ومشجعة. بيانات المستخدمة اليوم: استهلكت ${consumed} من ${target} سعرة (نوع اليوم: ${setting.dayType})، البروتين ${totalP}/${PROTEIN_TARGET} جم، المياه ${setting.water || 0}/8 أكواب، وضع البريود: ${setting.periodMode ? 'نعم' : 'لا'}. ردي بالعربي المصري المختصر (2-3 جمل) بنعم أو لا مع نصيحة عملية بدون حرمان. سؤالها: ${question}`;
-            const resp = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(state.geminiKey)}`, {
-              method: 'POST',
-              headers: { 'Content-Type': 'application/json' },
-              body: JSON.stringify({ contents: [{ parts: [{ text: sysContext }] }] })
-            });
-            const json = await resp.json();
-            const reply = json && json.candidates && json.candidates[0] && json.candidates[0].content && json.candidates[0].content.parts && json.candidates[0].content.parts[0]
-              ? json.candidates[0].content.parts[0].text.trim()
-              : generateLocalCoachReply(question);
-            state.chatHistory[state.chatHistory.length - 1] = { role: 'bot', text: reply };
-            saveState();
-            renderCoachChat();
-            return;
-          } catch (err) {
-            state.chatHistory[state.chatHistory.length - 1] = { role: 'bot', text: generateLocalCoachReply(question) };
-            saveState();
-            renderCoachChat();
-            return;
-          }
-        }
-
-        const reply = generateLocalCoachReply(question);
-        state.chatHistory.push({ role: 'bot', text: reply });
-        saveState();
-        renderCoachChat();
-      }
-
       function renderMonthlyHistory() {
         const now = new Date();
         const year = now.getFullYear();
@@ -2770,26 +2572,6 @@
         showToast('تم حذف المقاس');
       });
 
-      document.getElementById('coach-chat-form').addEventListener('submit', (e) => {
-        e.preventDefault();
-        const input = document.getElementById('coach-chat-input');
-        const q = input.value.trim();
-        if (!q) return;
-        input.value = '';
-        askCoachAI(q);
-      });
-
-      document.getElementById('coach-quick-prompts').addEventListener('click', (e) => {
-        const btn = e.target.closest('[data-q]');
-        if (!btn) return;
-        askCoachAI(btn.getAttribute('data-q'));
-      });
-
-      document.getElementById('clear-chat-btn').addEventListener('click', () => {
-        state.chatHistory = [{ role: 'bot', text: 'تم مسح المحادثة ✨ اسأليني أي حاجة تانية!' }];
-        saveState();
-        renderCoachChat();
-      });
 
       const MOOD_ADVICE = {
         'مبسوطة': 'يا رب دايماً مبسوطة! ✨ طاقتك الحلوة دي أنسب وقت تلتزمي فيها بأكلك وميّتك وتحققي إنجاز اليوم.',
@@ -2905,7 +2687,6 @@
       });
 
       // Init
-      document.getElementById('gemini-api-key').value = state.geminiKey || '';
       renderAll();
     })();
   </script>
